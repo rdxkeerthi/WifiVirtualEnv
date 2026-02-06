@@ -1,0 +1,32 @@
+﻿<Application x:Class="WifiVirtualEnv.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="clr-namespace:WifiVirtualEnv.Converters"
+             xmlns:views="clr-namespace:WifiVirtualEnv.Views"
+             xmlns:vm="clr-namespace:WifiVirtualEnv.ViewModels"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <!-- Value Converters -->
+        <converters:BoolToYesNoConverter x:Key="BoolToYesNoConverter"/>
+        <converters:BoolToColorConverter x:Key="BoolToColorConverter"/>
+        <converters:InverseBoolConverter x:Key="InverseBoolConverter"/>
+        <converters:WirelessTypeConverter x:Key="WirelessTypeConverter"/>
+        
+        <!-- DataTemplates for ViewModels -->
+        <DataTemplate DataType="{x:Type vm:AdapterSelectionViewModel}">
+            <views:AdapterSelectionView/>
+        </DataTemplate>
+        
+        <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+            <views:DashboardView/>
+        </DataTemplate>
+        
+        <DataTemplate DataType="{x:Type vm:AppInstallerViewModel}">
+            <views:AppInstallerView/>
+        </DataTemplate>
+        
+        <DataTemplate DataType="{x:Type vm:AppLauncherViewModel}">
+            <views:AppLauncherView/>
+        </DataTemplate>
+    </Application.Resources>
+</Application>

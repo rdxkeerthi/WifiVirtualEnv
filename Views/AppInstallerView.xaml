@@ -1,0 +1,88 @@
+<UserControl x:Class="WifiVirtualEnv.Views.AppInstallerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Title -->
+        <TextBlock Grid.Row="0" Text="Install Applications" 
+                   FontSize="24" FontWeight="Bold" Margin="0,0,0,20"/>
+        
+        <!-- Installer Selection -->
+        <Border Grid.Row="1" Background="#F5F5F5" Padding="15" Margin="0,0,0,15">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Installer Path:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding SelectedInstallerPath}" IsReadOnly="True" Padding="5"/>
+                <Button Grid.Row="0" Grid.Column="2" Content="Browse..." Command="{Binding BrowseInstallerCommand}"/>
+                
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Application Name:" VerticalAlignment="Center" Margin="0,10,10,0"/>
+                <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding AppName, UpdateSourceTrigger=PropertyChanged}" Padding="5" Margin="0,10,0,0"/>
+                
+                <Button Grid.Row="2" Grid.Column="1" Content="Install Application" 
+                        Command="{Binding InstallCommand}" 
+                        HorizontalAlignment="Right" Margin="0,15,0,0"
+                        IsEnabled="{Binding IsInstalling, Converter={StaticResource InverseBoolConverter}}"/>
+            </Grid>
+        </Border>
+        
+        <!-- Installed Apps List -->
+        <Border Grid.Row="2" BorderBrush="#CCCCCC" BorderThickness="1" Padding="10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                <TextBlock Grid.Row="0" Text="Installed Applications" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+                
+                <DataGrid Grid.Row="1" ItemsSource="{Binding InstalledApps}" 
+                          AutoGenerateColumns="False" 
+                          IsReadOnly="True"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="Horizontal">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"/>
+                        <DataGridTextColumn Header="Executable Path" Binding="{Binding ExecutablePath}" Width="2*"/>
+                        <DataGridTextColumn Header="Install Date" Binding="{Binding InstallDate}" Width="150"/>
+                        <DataGridTemplateColumn Header="Actions" Width="100">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Content="Uninstall" 
+                                            Command="{Binding DataContext.UninstallCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}"
+                                            Background="#D32F2F" Padding="5,2" MinWidth="70"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+        
+        <!-- Navigation -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+            <Button Content="Back to Dashboard" Click="BackToDashboard_Click" Margin="5"/>
+            <Button Content="Launch Applications" Click="LaunchApps_Click" Margin="5"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

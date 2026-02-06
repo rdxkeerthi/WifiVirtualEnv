@@ -1,0 +1,82 @@
+<UserControl x:Class="WifiVirtualEnv.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Title -->
+        <TextBlock Grid.Row="0" Text="Virtual Environment Dashboard" 
+                   FontSize="24" FontWeight="Bold" Margin="0,0,0,20"/>
+        
+        <!-- Environment Info -->
+        <Border Grid.Row="1" Background="#F5F5F5" Padding="15" Margin="0,0,0,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="USB Wi-Fi Adapter:" FontWeight="Bold" Margin="0,0,10,5"/>
+                    <TextBlock Text="{Binding SelectedAdapter.Name}" Margin="0,0,0,5"/>
+                    <TextBlock Text="{Binding SelectedAdapter.Description}" Foreground="#666666" FontSize="12"/>
+                </StackPanel>
+                
+                <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Text="Environment Status" FontWeight="Bold" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding EnvironmentStatus}" FontSize="18" FontWeight="Bold" 
+                               HorizontalAlignment="Center" Margin="0,5,0,0"
+                               Foreground="{Binding IsRunning, Converter={StaticResource BoolToColorConverter}}"/>
+                </StackPanel>
+                
+                <Button Grid.Column="2" Content="Stop Environment" 
+                        Command="{Binding StopEnvironmentCommand}" 
+                        Background="#D32F2F" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+        
+        <!-- Running Processes -->
+        <Border Grid.Row="2" BorderBrush="#CCCCCC" BorderThickness="1" Padding="10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                <Grid Grid.Row="0" Margin="0,0,0,10">
+                    <TextBlock Text="Running Processes" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
+                    <Button Content="Refresh" Command="{Binding RefreshProcessesCommand}" 
+                            HorizontalAlignment="Right" Padding="8,4" MinWidth="80"/>
+                </Grid>
+                
+                <DataGrid Grid.Row="1" ItemsSource="{Binding RunningProcesses}" 
+                          AutoGenerateColumns="False" 
+                          IsReadOnly="True"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="Horizontal">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="PID" Binding="{Binding ProcessId}" Width="80"/>
+                        <DataGridTextColumn Header="Process Name" Binding="{Binding ProcessName}" Width="*"/>
+                        <DataGridTextColumn Header="Window Title" Binding="{Binding WindowTitle}" Width="2*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+        
+        <!-- Navigation -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+            <Button Content="Install Applications" Click="InstallApps_Click" Margin="5"/>
+            <Button Content="Launch Applications" Click="LaunchApps_Click" Margin="5"/>
+        </StackPanel>
+    </Grid>
+</UserControl>
